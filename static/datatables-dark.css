@@ -1,0 +1,74 @@
+/* Glassmorphic DataTables Theme */
+
+.dataTables_wrapper {
+    color: var(--text-primary) !important;
+    padding-top: 1rem;
+}
+
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_processing,
+.dataTables_wrapper .dataTables_paginate {
+    color: var(--text-secondary) !important;
+    margin-bottom: 1rem;
+}
+
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+    background-color: rgba(15, 23, 42, 0.6);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.dataTables_wrapper .dataTables_filter input:focus,
+.dataTables_wrapper .dataTables_length select:focus {
+    border-color: var(--accent-primary);
+}
+
+table.dataTable.display tbody tr.odd > .sorting_1, 
+table.dataTable.order-column.stripe tbody tr.odd > .sorting_1 {
+    background-color: rgba(30, 41, 59, 0.8) !important;
+}
+
+table.dataTable.display tbody tr.even > .sorting_1, 
+table.dataTable.order-column.stripe tbody tr.even > .sorting_1 {
+    background-color: rgba(30, 41, 59, 0.6) !important;
+}
+
+table.dataTable.display tbody tr:hover > .sorting_1, 
+table.dataTable.display tbody tr.odd:hover > .sorting_1,
+table.dataTable.display tbody tr.even:hover > .sorting_1 {
+    background-color: rgba(51, 65, 85, 0.9) !important;
+}
+
+table.dataTable thead th, table.dataTable thead td {
+    border-bottom: 1px solid var(--glass-border) !important;
+}
+
+table.dataTable.no-footer {
+    border-bottom: 1px solid var(--glass-border) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    color: var(--text-secondary) !important;
+    border-radius: 6px !important;
+    border: 1px solid transparent !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current, 
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    color: white !important;
+    background: var(--accent-primary) !important;
+    border: 1px solid var(--accent-primary) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    color: white !important;
+    background: rgba(51, 65, 85, 0.8) !important;
+    border: 1px solid var(--glass-border) !important;
+}

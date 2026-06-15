@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="bmstable" content="./header.json">
+    <title>BMS Nexus {{ target | upper }} Recommendations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #121212;
+            --text-primary: #e0e0e0;
+            --text-secondary: #9e9e9e;
+            --accent-primary: #4caf50;
+            --glass-bg: #1e1e1e;
+            --glass-border: #333333;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        th {
+            background: rgba(255, 255, 255, 0.05);
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .level-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>BMS Nexus {{ target | upper }} Recommendations</h1>
+        <p>This URL (or the exact URL of this page) can be registered directly into beatoraja as a Custom Folder/Table.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Folder</th>
+                    <th>Title</th>
+                    <th>Artist</th>
+                    <th>Comment</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+                <tr><td colspan="4" style="text-align: center;">Loading data...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        fetch('./data.json?t=' + Date.now())
+            .then(res => res.json())
+            .then(data => {
+                const tbody = document.getElementById('table-body');
+                tbody.innerHTML = '';
+                
+                if (!data || data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align: center;">No recommendations available yet. Please generate from the main page.</td></tr>';
+                    return;
+                }
+                
+                data.forEach(song => {
+                    const tr = document.createElement('tr');
+                    
+                    const tdFolder = document.createElement('td');
+                    tdFolder.innerHTML = `<span class="level-badge">${song.level}</span>`;
+                    
+                    const tdTitle = document.createElement('td');
+                    tdTitle.textContent = song.title;
+                    
+                    const tdArtist = document.createElement('td');
+                    tdArtist.textContent = song.artist || '-';
+                    
+                    const tdComment = document.createElement('td');
+                    tdComment.textContent = song.comment || '';
+                    
+                    tr.appendChild(tdFolder);
+                    tr.appendChild(tdTitle);
+                    tr.appendChild(tdArtist);
+                    tr.appendChild(tdComment);
+                    
+                    tbody.appendChild(tr);
+                });
+            })
+            .catch(err => {
+                document.getElementById('table-body').innerHTML = `<tr><td colspan="4" style="text-align: center; color: #f44336;">Error loading data: ${err}</td></tr>`;
+            });
+    </script>
+</body>
+</html>

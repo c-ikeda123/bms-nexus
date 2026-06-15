@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+.venv/
+build/
+dist/
+*.spec
+
+# IDEs
+.vscode/
+.idea/
+
+# Application Specific
+score.db
+config.json
+tmp/
+*.log
+*.txt
+!requirements.txt
+
+# Data Dumps
+komasan_data.json
+*.db
+!static/ir_data.json
+!static/tables.json
+*.html
+!templates/*.html
+!templates/index.html
+!templates/estimate.html
+!templates/table.html
+!static/*.css
+!static/*.js
+
+# Development & Scraping Tools (Do not upload to GitHub)
+tmp_test.py
+extract*.py
+test*.py
+update_missing_ir.py
+scraper.py
+fetch_perfect_ir.py
+update_ir_data.bat
+fix_ir_data.py
+recalc.py

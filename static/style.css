@@ -1,0 +1,294 @@
+/* Modern Clean Aesthetic - BMS Nexus */
+
+:root {
+    --bg-color: #121212;
+    --text-primary: #e0e0e0;
+    --text-secondary: #9e9e9e;
+    --accent-primary: #4caf50;
+    --accent-secondary: #388e3c;
+    --glass-bg: #1e1e1e;
+    --glass-border: #333333;
+    --glass-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    --success: #4caf50;
+    --error: #f44336;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+.app-container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Header */
+.app-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.app-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+}
+
+.app-header h1 span {
+    color: var(--accent-primary);
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* Main Panel */
+.glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    box-shadow: var(--glass-shadow);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Upload Section */
+.upload-section {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.file-drop-area {
+    position: relative;
+    flex: 1;
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    background: rgba(15, 23, 42, 0.5);
+    cursor: pointer;
+}
+
+.file-drop-area:hover {
+    border-color: var(--accent-primary);
+    background: rgba(30, 41, 59, 0.8);
+}
+
+.file-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.file-drop-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+.file-drop-content svg {
+    color: var(--accent-primary);
+}
+
+.file-msg {
+    color: var(--text-secondary);
+}
+
+.file-selected-name {
+    color: var(--success);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* Button */
+.btn-primary {
+    background-color: var(--accent-primary);
+    border: none;
+    border-radius: 6px;
+    padding: 0 2rem;
+    height: 100%;
+    min-height: 60px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-secondary);
+}
+
+.btn-text {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-glow {
+    display: none;
+}
+
+/* Status Message */
+.status-message {
+    text-align: center;
+    color: var(--success);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    min-height: 24px;
+}
+
+/* Tabs */
+.tabs-container {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 1rem;
+}
+
+.tab {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.6);
+    color: var(--text-secondary);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.tab:hover {
+    background: rgba(30, 41, 59, 0.8);
+    color: var(--text-primary);
+}
+
+.tab.active {
+    background: rgba(99, 102, 241, 0.15);
+    color: var(--accent-primary);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* Filters */
+.filter-controls {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem 1rem;
+    background: rgba(15, 23, 42, 0.4);
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    align-items: center;
+}
+
+.filter-controls label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.glass-select {
+    background-color: rgba(15, 23, 42, 0.8);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    outline: none;
+    transition: border-color 0.2s ease;
+    margin-left: 0.5rem;
+    font-family: inherit;
+}
+
+.glass-select:focus {
+    border-color: var(--accent-primary);
+}
+
+/* Table Area */
+.table-area {
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--glass-border);
+}
+
+.table-item {
+    width: 100%;
+    padding: 1rem;
+}
+
+.table-invisible {
+    display: none !important;
+}
+
+/* Base table style reset to work with DataTables */
+table.nexus-table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 4px !important;
+    margin-top: 0 !important;
+}
+
+table.nexus-table th {
+    background-color: transparent !important;
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    padding: 1rem !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+table.nexus-table td {
+    background-color: rgba(30, 41, 59, 0.6);
+    padding: 1rem !important;
+    color: var(--text-primary);
+    border: none !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.02) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02) !important;
+    transition: background-color 0.2s ease;
+}
+
+table.nexus-table td:first-child {
+    border-left: 1px solid rgba(255, 255, 255, 0.02) !important;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+table.nexus-table td:last-child {
+    border-right: 1px solid rgba(255, 255, 255, 0.02) !important;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+table.nexus-table tbody tr:hover td {
+    background-color: rgba(51, 65, 85, 0.8) !important;
+}

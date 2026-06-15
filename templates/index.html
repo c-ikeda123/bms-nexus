@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>地力推定(ベータ) - BMS Recommend Tool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/datatables-dark.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-glow"></div>
+            <h1>BMS Nexus <span>Recommend</span></h1>
+            <p class="subtitle"></p>
+        </header>
+
+        <main class="glass-panel">
+            <div class="settings-container"
+                style="margin-top: 1rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                    <span style="color: var(--text-primary); font-size: 0.95rem;">難易度表の出力曲数 (1つの表につき)</span>
+                    <br>
+                    <span style="color: var(--text-secondary); font-size: 0.8rem;">※ 0を指定すると該当するすべての未クリア曲を出力します</span>
+                </div>
+                <input type="number" id="table-output-limit" value="0" min="0" step="10" list="limit-options"
+                    style="width: 100px; padding: 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: white; text-align: right; font-size: 1rem; cursor: pointer;">
+                <datalist id="limit-options">
+                    <option value="10" label="10件"></option>
+                    <option value="30" label="30件"></option>
+                    <option value="50" label="50件"></option>
+                    <option value="100" label="100件"></option>
+                    <option value="0" label="全件(0)"></option>
+                </datalist>
+            </div>
+
+            <div id="action-section" class="upload-section" style="justify-content: center; margin-top: 1rem;">
+                <button id="btn-refresh" class="btn-primary" style="padding: 0 4rem;">
+                    <span class="btn-text">Refresh Data / Recalculate</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                <div id="msg" class="status-message" style="margin: 0;"></div>
+                <div id="user-skill-display" style="font-size: 1.5rem; font-weight: bold; color: var(--accent-primary); display: none;">
+                    推定地力: <span id="user-skill-value">★--</span>
+                </div>
+            </div>
+
+            <div class="url-boxes" style="margin-top: 1rem; display: flex; flex-direction: column; gap: 10px;">
+                <div class="url-box"
+                    style="padding: 10px 15px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <span style="color: var(--text-secondary); font-size: 0.9rem; margin-right: 10px;">EASY
+                            RECOMMEND 難易度表URL:</span>
+                        <strong
+                            style="color: #4ade80; letter-spacing: 0.5px;">http://127.0.0.1:5000/table/easy/table.html</strong>
+                    </div>
+                    <button
+                        onclick="navigator.clipboard.writeText('http://127.0.0.1:5000/table/easy/table.html').then(()=>alert('Copied!'))"
+                        style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 5px 15px; border-radius: 4px; cursor: pointer; transition: 0.2s;"
+                        onmouseover="this.style.background='rgba(255,255,255,0.2)'"
+                        onmouseout="this.style.background='rgba(255,255,255,0.1)'">コピー</button>
+                </div>
+                <div class="url-box"
+                    style="padding: 10px 15px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <span style="color: var(--text-secondary); font-size: 0.9rem; margin-right: 10px;">NORMAL
+                            RECOMMEND 難易度表URL:</span>
+                        <strong
+                            style="color: #60a5fa; letter-spacing: 0.5px;">http://127.0.0.1:5000/table/normal/table.html</strong>
+                    </div>
+                    <button
+                        onclick="navigator.clipboard.writeText('http://127.0.0.1:5000/table/normal/table.html').then(()=>alert('Copied!'))"
+                        style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 5px 15px; border-radius: 4px; cursor: pointer; transition: 0.2s;"
+                        onmouseover="this.style.background='rgba(255,255,255,0.2)'"
+                        onmouseout="this.style.background='rgba(255,255,255,0.1)'">コピー</button>
+                </div>
+                <div class="url-box"
+                    style="padding: 10px 15px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <span style="color: var(--text-secondary); font-size: 0.9rem; margin-right: 10px;">HARD
+                            RECOMMEND 難易度表URL:</span>
+                        <strong
+                            style="color: #f87171; letter-spacing: 0.5px;">http://127.0.0.1:5000/table/hard/table.html</strong>
+                    </div>
+                    <button
+                        onclick="navigator.clipboard.writeText('http://127.0.0.1:5000/table/hard/table.html').then(()=>alert('Copied!'))"
+                        style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 5px 15px; border-radius: 4px; cursor: pointer; transition: 0.2s;"
+                        onmouseover="this.style.background='rgba(255,255,255,0.2)'"
+                        onmouseout="this.style.background='rgba(255,255,255,0.1)'">コピー</button>
+                </div>
+            </div>
+
+            <div class="tabs-container" style="display: flex; align-items: center;">
+                <div class="tab active" id="tab-recommend">リコメンド (Recommendations)</div>
+                <div class="tab" id="tab-weapon">逆リコメンド (Weapons)</div>
+                <a href="/estimate" target="_blank" style="margin-left: auto; color: var(--accent-primary); text-decoration: none; padding: 8px 16px; border: 1px solid var(--accent-primary); border-radius: 6px; font-size: 0.9rem; font-weight: 600; transition: 0.2s;" onmouseover="this.style.background='rgba(59,130,246,0.1)'" onmouseout="this.style.background='transparent'">
+                    推定難易度表一覧 ↗
+                </a>
+            </div>
+
+            <div class="filter-controls" style="display: flex; flex-direction: column; gap: 15px; align-items: flex-start; background: rgba(255,255,255,0.02); padding: 15px; border-radius: 8px; border: 1px solid var(--glass-border); margin-bottom: 20px;">
+                <div class="filter-group" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                    <span style="color: var(--text-secondary); margin-right: 10px; font-weight: 600;">難易度表:</span>
+                    <label style="cursor: pointer;"><input type="checkbox" class="cb-table" value="★" checked> 発狂BMS (★)</label>
+                    <label style="cursor: pointer;"><input type="checkbox" class="cb-table" value="st" checked> Stella (st)</label>
+                    <label style="cursor: pointer;"><input type="checkbox" class="cb-table" value="sl" checked> Satellite (sl)</label>
+                </div>
+                <div class="filter-group" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                    <span id="filter-label-text" style="color: var(--text-secondary); margin-right: 10px; font-weight: 600;">目標:</span>
+                    <label style="cursor: pointer;"><input type="checkbox" class="cb-target" value="EASY" checked> EASY</label>
+                    <label style="cursor: pointer;"><input type="checkbox" class="cb-target" value="CLEAR" checked> CLEAR</label>
+                    <label style="cursor: pointer;"><input type="checkbox" class="cb-target" value="HARD" checked> HARD</label>
+                    <label style="cursor: pointer;"><input type="checkbox" class="cb-target" value="FC" checked> FC</label>
+                </div>
+                <div class="filter-group" style="width: 100%;">
+                    <div style="display: flex; justify-content: flex-start; align-items: center; margin-bottom: 8px; gap: 10px;">
+                        <span style="color: var(--text-secondary); font-weight: 600; margin-right: 10px;">レベル:</span>
+                        <button id="btn-check-all-levels" style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">全選択</button>
+                        <button id="btn-uncheck-all-levels" style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">全解除</button>
+                    </div>
+                    <div id="level-checkboxes" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 5px;">
+                        <!-- populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-area">
+                <div id="recommend-view" class="table-item">
+                    <table id="recommend-table" class="display nexus-table">
+                        <thead>
+                            <tr>
+                                <th width="12%">難易度表</th>
+                                <th width="45%">タイトル</th>
+                                <th width="10%">目標ランプ</th>
+                                <th width="12%">推定難度</th>
+                                <th width="10%">地力度(a)</th>
+                                <th width="11%">リコメン度</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recommend-body">
+                            <!-- Data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="weapon-view" class="table-item table-invisible">
+                    <table id="weapon-table" class="display nexus-table">
+                        <thead>
+                            <tr>
+                                <th width="12%">難易度表</th>
+                                <th width="45%">タイトル</th>
+                                <th width="10%">達成ランプ</th>
+                                <th width="12%">推定難度</th>
+                                <th width="10%">地力度(a)</th>
+                                <th width="11%">達成率</th>
+                            </tr>
+                        </thead>
+                        <tbody id="weapon-body">
+                            <!-- Data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+
+
+            </div>
+
+            <div class="wide" id="plot" style="display: none; height: 500px; transition: 0.5s; margin-top: 20px;"></div>
+        </main>
+    </div>
+
+    <script src="/static/main.js"></script>
+</body>
+
+</html>

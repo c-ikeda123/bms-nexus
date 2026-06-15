@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMS Nexus - 全譜面推定難易度表</title>
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        .nexus-table th { font-weight: 600; }
+        .cb-table { transform: scale(1.2); margin-right: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content" style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1>BMS Nexus <span style="font-weight: 300; opacity: 0.8;">Estimates</span></h1>
+                    <p>全譜面の推定難易度一覧（EASY / NORMAL / HARD / FC）</p>
+                </div>
+                <a href="/" style="color: var(--text-secondary); text-decoration: none; padding: 8px 16px; border: 1px solid var(--glass-border); border-radius: 6px; font-weight: 600; transition: 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background='transparent'">
+                    ← トップページに戻る
+                </a>
+            </div>
+        </header>
+
+        <main>
+            <div class="filter-controls" style="margin-bottom: 20px;">
+                <button id="btn-refresh" class="primary-btn" style="background: var(--accent-primary); border: none; padding: 10px 20px; border-radius: 8px; color: white; font-weight: bold; cursor: pointer;">Refresh Data</button>
+                <div id="msg" style="display: inline-block; margin-left: 15px; font-weight: 500;"></div>
+            </div>
+
+            <div id="estimates-container">
+                <!-- Populated by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- DataTables JS -->
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='estimate.js') }}"></script>
+</body>
+</html>
