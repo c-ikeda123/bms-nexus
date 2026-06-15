@@ -70,11 +70,13 @@ def parse_score_db(db_path):
     cursor = conn.cursor()
     
     user_lamps = {}
+    db_type = "Unknown"
     
     # Try beatoraja schema: score table has sha256 and clear
     try:
         cursor.execute("SELECT sha256, clear FROM score")
         rows = cursor.fetchall()
+        db_type = "beatoraja"
         for row in rows:
             c = row["clear"]
             fl = -1
@@ -103,33 +105,36 @@ def parse_score_db(db_path):
                         elif c >= 2: fl = 1
                         elif c == 1: fl = 0
                         if fl != -1:
-                            user_lamps[row["md5"].lower()] = fl
+                            user_lamps[row["md5"].lower()] = max(user_lamps.get(row["md5"].lower(), 0), fl)
                 conn.execute("DETACH DATABASE songdb")
             except Exception as e:
                 print(f"Error attaching songdata.db: {e}")
     except Exception as e:
-        print(f"Error reading beatoraja DB: {e}")
+        # Not beatoraja, try LR2
         pass
         
-    # Try LR2 schema: score table has hash and clear
-    try:
-        cursor.execute("SELECT hash, clear FROM score")
-        rows = cursor.fetchall()
-        for row in rows:
-            c = row["clear"]
-            fl = -1
-            if c >= 5: fl = 4
-            elif c == 4: fl = 3
-            elif c == 3: fl = 2
-            elif c == 2: fl = 1
-            elif c == 1: fl = 0
-            if fl != -1:
-                user_lamps[row["hash"].lower()] = fl
-    except Exception as e:
-        pass
+    if db_type == "Unknown":
+        # Try LR2 schema: score table has hash and clear
+        try:
+            cursor.execute("SELECT hash, clear FROM score")
+            rows = cursor.fetchall()
+            db_type = "LR2"
+            for row in rows:
+                c = row["clear"]
+                fl = -1
+                if c >= 6: fl = 4   # FC/PERFECT
+                elif c == 5: fl = 3 # HARD
+                elif c == 4: fl = 2 # NORMAL
+                elif c == 3: fl = 1 # EASY
+                elif c == 2: fl = 1 # ASSIST (Map to EASY as fallback, or 0? 1 is better for IRT)
+                elif c == 1: fl = 0 # FAILED
+                if fl != -1:
+                    user_lamps[row["hash"].lower()] = max(user_lamps.get(row["hash"].lower(), 0), fl)
+        except Exception as e:
+            pass
 
     conn.close()
-    return user_lamps
+    return user_lamps, db_type
 
 def safe_float(val, default=99.0):
     try:
@@ -437,7 +442,7 @@ def api_calculate():
     os.makedirs("tmp", exist_ok=True)
     
     try:
-        user_lamps = parse_score_db(db_path)
+        user_lamps, db_type = parse_score_db(db_path)
         tables = fetch_table_data()
         ir_data = fetch_ir_data()
         
@@ -445,6 +450,7 @@ def api_calculate():
         
         # Add parsed count for debugging
         result["parsed_scores"] = len(user_lamps)
+        result["db_type"] = db_type
         
         # Save the result so we can generate the custom folder easily
         with open("tmp/last_result.json", "w", encoding="utf-8") as f:

@@ -90,6 +90,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
             
+            if (data.db_type !== undefined) {
+                const dbTypeDisplay = document.getElementById('db-type-display');
+                const dbTypeValue = document.getElementById('db-type-value');
+                if (dbTypeDisplay && dbTypeValue) {
+                    dbTypeDisplay.style.display = 'block';
+                    dbTypeValue.textContent = data.db_type;
+                }
+            }
+            
             msg.textContent = `Analysis Complete! (Parsed ${data.parsed_scores} scores)`;
             msg.style.color = 'var(--success)';
         } catch (err) {
