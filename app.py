@@ -126,7 +126,7 @@ def parse_score_db(db_path):
                 elif c == 5: fl = 3 # HARD
                 elif c == 4: fl = 2 # NORMAL
                 elif c == 3: fl = 1 # EASY
-                elif c == 2: fl = 1 # ASSIST (Map to EASY as fallback, or 0? 1 is better for IRT)
+                elif c == 2: fl = 0 # ASSIST (Map to FAILED)
                 elif c == 1: fl = 0 # FAILED
                 if fl != -1:
                     user_lamps[row["hash"].lower()] = max(user_lamps.get(row["hash"].lower(), 0), fl)

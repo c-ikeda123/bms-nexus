@@ -20,14 +20,8 @@ BMS Nexus は、beatorajaの `score.db` を読み込み、項目応答理論（I
 ## 導入手順
 
 1. リポジトリをクローンするか、ZIPでダウンロードして展開します。
-2. コマンドプロンプト等でディレクトリを開き、必要なライブラリをインストールします。
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. `launcher.py` を実行します。
-   ```bash
-   py -3 launcher.py
-   ```
+2. フォルダ内にある **`start.bat`** をダブルクリックして実行します。
+   - （自動的にPythonの仮想環境が構築され、必要なライブラリがインストールされた上で起動します。）
 4. 初回起動時は「Select score.db」ボタンをクリックし、beatorajaの `score.db`（通常は `beatoraja/player/名前/score.db`）を選択します。
 5. 「Launch Server & Open UI」をクリックすると、ブラウザが開き BMS Nexus のダッシュボードが表示されます。
 
