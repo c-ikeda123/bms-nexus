@@ -72,12 +72,13 @@ def parse_score_db(db_path):
     user_lamps = {}
     db_type = "Unknown"
     
-    # Try beatoraja schema: score table has sha256 and clear
     try:
-        cursor.execute("SELECT sha256, clear FROM score")
+        cursor.execute("SELECT sha256, clear, playcount FROM score")
         rows = cursor.fetchall()
         db_type = "beatoraja"
         for row in rows:
+            if "playcount" in row.keys() and row["playcount"] == 0:
+                continue
             c = row["clear"]
             fl = -1
             if c >= 8: fl = 4
@@ -93,9 +94,11 @@ def parse_score_db(db_path):
         if os.path.exists(songdata_path):
             try:
                 conn.execute(f"ATTACH DATABASE '{songdata_path}' AS songdb")
-                query = "SELECT s.md5, sc.clear FROM songdb.song s JOIN score sc ON s.sha256 = sc.sha256"
+                query = "SELECT s.md5, sc.clear, sc.playcount FROM songdb.song s JOIN score sc ON s.sha256 = sc.sha256"
                 cursor.execute(query)
                 for row in cursor.fetchall():
+                    if "playcount" in row.keys() and row["playcount"] == 0:
+                        continue
                     if row["md5"]:
                         c = row["clear"]
                         fl = -1
@@ -116,10 +119,12 @@ def parse_score_db(db_path):
     if db_type == "Unknown":
         # Try LR2 schema: score table has hash and clear
         try:
-            cursor.execute("SELECT hash, clear FROM score")
+            cursor.execute("SELECT hash, clear, playcount FROM score")
             rows = cursor.fetchall()
             db_type = "LR2"
             for row in rows:
+                if "playcount" in row.keys() and row["playcount"] == 0:
+                    continue
                 c = row["clear"]
                 fl = -1
                 if c >= 6: fl = 4   # FC/PERFECT
@@ -573,9 +578,10 @@ def table_data_target(target):
         else:
             top_songs = songs
             
-        for row in top_songs:
+        for idx, row in enumerate(top_songs):
+            rank_prefix = f"[{idx+1:02d}] "
             out_data.append({
-                "title": row[1],
+                "title": rank_prefix + row[1],
                 "md5": row[7],
                 "level": lv
             })
