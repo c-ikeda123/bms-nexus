@@ -75,16 +75,22 @@ class LauncherGUI:
         
         # DB Selection Frame
         frame = tk.Frame(self.root)
-        frame.pack(pady=10, fill=tk.X, padx=20)
+        frame.pack(pady=5, fill=tk.X, padx=20)
         
-        lbl = tk.Label(frame, text="score.db Path:")
+        info_label = tk.Label(frame, text="beatoraja: beatoraja/player/<name>/score.db\nLR2: LR2files/Database/Score.db", font=("Helvetica", 9), fg="#555", justify=tk.LEFT)
+        info_label.pack(side=tk.TOP, anchor="w", pady=(0, 5))
+        
+        path_frame = tk.Frame(frame)
+        path_frame.pack(fill=tk.X)
+        
+        lbl = tk.Label(path_frame, text="Score DB Path:")
         lbl.pack(side=tk.LEFT)
         
         self.path_var = tk.StringVar(value=self.config.get("score_db_path", ""))
-        entry = tk.Entry(frame, textvariable=self.path_var, width=40)
+        entry = tk.Entry(path_frame, textvariable=self.path_var, width=40)
         entry.pack(side=tk.LEFT, padx=10)
         
-        btn_browse = tk.Button(frame, text="Browse...", command=self.browse_db)
+        btn_browse = tk.Button(path_frame, text="Browse...", command=self.browse_db)
         btn_browse.pack(side=tk.LEFT)
         
         # Start Button

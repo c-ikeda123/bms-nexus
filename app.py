@@ -545,12 +545,15 @@ def table_data_target(target):
             disc_irt = row[5]
             
             exponent = 1.7 * disc_irt * (diff_irt - user_skill)
-            exponent = max(min(exponent, 50), -50)
-            target_prob = 1.0 / (1.0 + math.exp(exponent))
             
-            filtered.append((row, target_prob))
+            # For JSON output, calculate bounded prob just for display/API if needed
+            bounded_exponent = max(min(exponent, 50), -50)
+            target_prob = 1.0 / (1.0 + math.exp(bounded_exponent))
             
-    sorted_songs = sorted(filtered, key=lambda x: x[1], reverse=True)
+            filtered.append((row, target_prob, exponent))
+            
+    # Sort by exponent ASCENDING (smallest exponent = highest probability = easiest)
+    sorted_songs = sorted(filtered, key=lambda x: x[2])
     
     # Read output limit from config
     output_limit = 0
@@ -578,10 +581,9 @@ def table_data_target(target):
         else:
             top_songs = songs
             
-        for idx, row in enumerate(top_songs):
-            rank_prefix = f"[{idx+1:02d}] "
+        for row in top_songs:
             out_data.append({
-                "title": rank_prefix + row[1],
+                "title": row[1],
                 "md5": row[7],
                 "level": lv
             })
