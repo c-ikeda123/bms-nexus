@@ -24,7 +24,7 @@ BMS Nexus は、beatoraja および LR2 の `score.db` を読み込み、項目�
    - （自動的にPythonの仮想環境が構築され、必要なライブラリがインストールされた上で起動します。）
 3. 初回起動時は「Browse...」ボタンをクリックし、beatoraja または LR2 の `score.db` を選択します。
    - beatoraja: `beatoraja/player/名前/score.db`
-   - LR2: `LR2files/Database/Score.db`
+   - LR2: `LR2files/Database/Score/<プレイヤーID>.db`
 4. 「Start Server & Open Browser」をクリックすると、ブラウザが開き BMS Nexus のダッシュボードが表示されます。
 
 ## ゲームへのカスタムフォルダ追加手順

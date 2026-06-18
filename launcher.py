@@ -77,7 +77,7 @@ class LauncherGUI:
         frame = tk.Frame(self.root)
         frame.pack(pady=5, fill=tk.X, padx=20)
         
-        info_label = tk.Label(frame, text="beatoraja: beatoraja/player/<name>/score.db\nLR2: LR2files/Database/Score.db", font=("Helvetica", 9), fg="#555", justify=tk.LEFT)
+        info_label = tk.Label(frame, text="beatoraja: beatoraja/player/<name>/score.db\nLR2: LR2files/Database/Score/<プレイヤーID>.db", font=("Helvetica", 9), fg="#555", justify=tk.LEFT)
         info_label.pack(side=tk.TOP, anchor="w", pady=(0, 5))
         
         path_frame = tk.Frame(frame)
